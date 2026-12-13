@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAPA Digital | Portal Layanan Arsip &amp; Kearsipan LADS</title>
+  <meta name="description" content="SAPA Digital: portal layanan administrasi dan kearsipan terpadu Lembaga Arsip & Dokumentasi Sejarah. Cari layanan, ajukan permohonan, dan lacak status dokumen secara daring.">
+  <meta name="theme-color" content="#1F3A34">
+  <meta property="og:title" content="SAPA Digital | Portal Layanan Arsip LADS">
+  <meta property="og:description" content="Cari layanan, ajukan permohonan, dan lacak status dokumen arsip sejarah secara daring.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=16">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <!-- Ikon: jalur garis bergaya Lucide (lisensi ISC), digambar ulang sebagai sprite -->
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+    <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container nav">
+      <a href="#beranda" class="brand" aria-label="SAPA Digital, kembali ke beranda">
+        <img src="assets/img/logo.svg" alt="" width="40" height="40">
+        <span class="brand-text">
+          <span class="brand-name">SAPA Digital</span>
+          <span class="brand-sub">Lembaga Arsip &amp; Dokumentasi Sejarah</span>
+        </span>
+      </a>
+      <nav class="nav-menu" id="nav-menu" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="#layanan" class="f-paper">Layanan</a></li>
+          <li><a href="#galeri" class="f-sand">Galeri</a></li>
+          <li><a href="#alur" class="f-ink">Alur</a></li>
+          <li><a href="#lacak" class="f-sand">Lacak Status</a></li>
+          <li><a href="#unduhan" class="f-paper">Unduhan</a></li>
+          <li><a href="#faq" class="f-sand">FAQ</a></li>
+          <li class="nav-cta-li"><button type="button" class="nav-cta" data-open-form>Ajukan Layanan</button></li>
+        </ul>
+      </nav>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO + SMART SEARCH (Fitur A) -->
+    <section class="hero" id="beranda">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">SAPA Digital · Portal Layanan Administrasi &amp; Kearsipan Terpadu LADS</p>
+          <h1>Jejak sejarah,<br><em>dilayani secara digital.</em></h1>
+          <p class="lead">Cari layanan, ajukan permohonan, dan pantau status dokumen Anda dari satu portal. Tanpa antre di loket, tanpa menyentuh naskah aslinya.</p>
+          <p class="hero-note">Klik tab map pada tumpukan arsip untuk menariknya ke depan.</p>
+        </div>
+
+        <!-- Tumpukan map arsip: kartu terpilih maju ke depan -->
+        <div class="hero-visual" role="group" aria-label="Arsip pilihan di meja arsiparis">
+          <div class="desk-pile" id="desk-pile"></div>
+        </div>
+      </div>
+
+      <!-- Smart Search: satu kolom pencarian besar; saran & pencarian populer tampil di dropdown yang sama.
+           Filter kategori cukup ada di katalog agar tidak dobel. -->
+      <div class="container">
+        <div class="search" id="search">
+          <form class="search-bar" id="search-form" role="search" autocomplete="off">
+            <label for="search-cat" class="sr-only">Filter kategori</label>
+          <select id="search-cat" class="search-cat"></select>
+          <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <label for="search-input" class="sr-only">Cari layanan atau arsip</label>
+            <input id="search-input" type="search" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" placeholder="Cari layanan, judul arsip, atau kode arsip…">
+            <kbd class="search-kbd" aria-hidden="true" title="Tekan / untuk mencari">/</kbd>
+            <button type="submit" class="btn btn-primary search-btn">Cari</button>
+            <div class="search-results" id="search-results" role="listbox" aria-label="Hasil pencarian" hidden></div>
+          </form>
+          <p class="popular"><span>Populer:</span>
+            <button type="button" class="tag-link" data-query="Salinan Arsip Foto">Salinan Arsip Foto</button>
+            <button type="button" class="tag-link" data-query="Izin Riset">Izin Riset</button>
+            <button type="button" class="tag-link" data-query="Restorasi">Restorasi</button>
+            <button type="button" class="tag-link" data-query="Peminjaman Aula">Peminjaman Aula</button>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KATALOG LAYANAN (Fitur B) -->
+    <section class="section folder f-paper" id="layanan" aria-labelledby="layanan-title" data-tab="Katalog Layanan">
+      <div class="container">
+        <div class="section-head section-head-stack reveal">
+          <h2 id="layanan-title">Pilih layanan, ajukan dari mana saja</h2>
+          <p class="section-desc">Tarik laci untuk melihat syarat dan estimasi waktu tiap layanan.</p>
+        </div>
+        <div class="service-grid" id="service-grid"></div>
+      </div>
+    </section>
+
+    <!-- GALERI ARSIP: koleksi yang sudah dialihmediakan, dipajang seperti dinding pameran (passe-partout + label museum) -->
+    <section class="section folder f-sand" id="galeri" aria-labelledby="galeri-title" data-tab="Galeri Arsip">
+      <div class="container">
+        <div class="section-head section-head-stack reveal">
+          <h2 id="galeri-title">Koleksi yang sudah dialihmediakan</h2>
+          <p class="section-desc">Klik arsip untuk melihat detail dan meminta salinan.</p>
+        </div>
+        <ul class="gallery" id="gallery"></ul>
+      </div>
+    </section>
+
+    <!-- ALUR -->
+    <section class="section section-ink folder f-ink" id="alur" aria-labelledby="alur-title" data-tab="Alur Layanan">
+      <div class="container alur-grid">
+        <figure class="alur-photo">
+          <img src="https://images.unsplash.com/photo-1549964336-67d7d7d74ac2?auto=format&fit=crop&w=900&h=1100&q=70" alt="Lorong rak penyimpanan arsip berwarna putih" loading="lazy" width="900" height="1100">
+          <figcaption>Naskah asli tetap di rak penyimpanan. Yang Anda terima adalah salinan digitalnya.</figcaption>
+        </figure>
+        <div class="alur-body">
+          <h2 id="alur-title">Dari loket fisik ke satu alur digital</h2>
+          <p class="section-desc">Dulu pemohon datang ke loket dan dokumen asli sering berpindah tangan. Sekarang setiap permohonan melewati empat tahap yang bisa Anda pantau.</p>
+          <ol class="flow">
+            <li><span class="flow-num">1</span><div><h3>Diajukan</h3><p>Formulir dan surat pengantar masuk ke sistem, Anda langsung menerima nomor resi.</p></div></li>
+            <li><span class="flow-num">2</span><div><h3>Diverifikasi</h3><p>Arsiparis memeriksa kelengkapan syarat sesuai jenis layanan.</p></div></li>
+            <li><span class="flow-num">3</span><div><h3>Ditandatangani / alih media</h3><p>Arsip didigitalisasi dan dokumen diberi Tanda Tangan Elektronik (TTE).</p></div></li>
+            <li><span class="flow-num">4</span><div><h3>Selesai</h3><p>Dokumen digital siap diunduh, atau jadwal peminjaman ruang terkonfirmasi.</p></div></li>
+          </ol>
+          <a href="#lacak" class="link-light">Lacak permohonan yang sudah diajukan</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PELACAKAN (Fitur C) -->
+    <section class="section folder f-sand" id="lacak" aria-labelledby="lacak-title" data-tab="Lacak Status">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2 id="lacak-title">Tahu persis posisi permohonan Anda</h2>
+          </div>
+          <p class="section-desc">Masukkan nomor resi yang Anda terima setelah mengajukan. Status diperbarui setiap kali arsiparis menyelesaikan satu tahap.</p>
+        </div>
+
+        <div class="track-card reveal">
+          <form class="track-form" id="track-form" novalidate>
+            <label for="track-input" class="track-label">Nomor resi permohonan</label>
+            <div class="track-row">
+              <input id="track-input" class="mono" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="LADS-2026-0891" aria-describedby="track-hint track-error">
+              <button type="submit" class="btn btn-primary">
+                <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg> Lacak
+              </button>
+            </div>
+            <p class="track-error" id="track-error" role="alert"></p>
+            <p class="track-hint" id="track-hint">Coba:
+              <button type="button" class="resi-link" data-resi="LADS-2026-0891">LADS-2026-0891</button>,
+              <button type="button" class="resi-link" data-resi="LADS-2026-0456">0456</button>, atau
+              <button type="button" class="resi-link" data-resi="LADS-2026-1024">1024</button>
+            </p>
+          </form>
+          <div class="track-result" id="track-result" aria-live="polite">
+            <div class="track-empty">
+              <svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg>
+              <p>Hasil pelacakan akan tampil di sini, lengkap dengan tahap proses dan waktunya.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNDUHAN (Fitur D) -->
+    <section class="section folder f-paper" id="unduhan" aria-labelledby="unduhan-title" data-tab="Pusat Unduhan">
+      <div class="container">
+        <div class="section-head section-head-stack reveal">
+          <h2 id="unduhan-title">Template &amp; panduan siap pakai</h2>
+        </div>
+        <ul class="downloads" id="downloads"></ul>
+      </div>
+    </section>
+
+    <!-- FAQ (Fitur D) -->
+    <section class="section folder f-sand" id="faq" aria-labelledby="faq-title" data-tab="Pertanyaan Umum">
+      <div class="container faq-wrap">
+        <div class="section-head section-head-stack reveal">
+          <h2 id="faq-title">Yang sering ditanyakan</h2>
+        </div>
+        <div class="faq" id="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta folder f-deep" aria-labelledby="cta-title" data-tab="Ajukan Layanan">
+      <div class="container cta-grid">
+        <div class="reveal">
+          <h2 id="cta-title">Ajukan sekarang, pantau lewat nomor resi</h2>
+          <div class="cta-actions">
+            <button type="button" class="btn btn-brass" data-open-form>Ajukan Layanan</button>
+            <a href="#lacak" class="btn btn-ghost-light">Lacak Permohonan</a>
+          </div>
+        </div>
+        <!-- Visual: formulir permohonan bercap + slip resi (alur Ajukan lalu Lacak) -->
+        <div class="cta-visual" aria-hidden="true">
+          <div class="cta-form">
+            <span class="cta-form-head">FORMULIR PERMOHONAN</span>
+            <i></i><i></i><i class="short"></i><i></i><i class="short"></i>
+            <img class="cta-stamp" src="assets/img/seal.svg" alt="" width="104" height="104">
+          </div>
+          <div class="cta-slip"><span>No. Resi</span><strong>LADS-2026-0891</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#beranda" class="brand brand-light" aria-label="SAPA Digital, kembali ke beranda">
+          <img src="assets/img/logo.svg" alt="" width="40" height="40">
+          <span class="brand-text"><span class="brand-name">SAPA Digital</span><span class="brand-sub">Lembaga Arsip &amp; Dokumentasi Sejarah</span></span>
+        </a>
+        <p>Sistem Administrasi &amp; Pelayanan Arsip. Melestarikan arsip negara, manuskrip, dan foto sejarah sambil membuka aksesnya untuk semua.</p>
+      </div>
+      <div>
+        <h3>Layanan</h3>
+        <ul class="footer-links" id="footer-services"></ul>
+      </div>
+      <div>
+        <h3>Kunjungi kami</h3>
+        <ul class="footer-contact">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Jl. Arsip Nusantara No. 17, Makassar, Sulawesi Selatan</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>Senin–Jumat, 08.00–16.00 WITA</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+624110001945">(0411) 000-1945</a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:layanan@sapa-lads.id">layanan@sapa-lads.id</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Lembaga Arsip &amp; Dokumentasi Sejarah. Data pada situs ini bersifat simulasi.</p>
+      <a href="#beranda">Kembali ke atas ↑</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox galeri: gambar besar + label arsip (kode, tahun, status, sumber & lisensi) -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lb-title">
+    <figure class="lb-figure"><img id="lb-img" src="" alt=""></figure>
+    <div class="lb-panel">
+      <button type="button" class="icon-btn lb-close" data-lb-close aria-label="Tutup galeri"><svg class="icon"><use href="#i-x"/></svg></button>
+      <span class="lb-code mono" id="lb-code"></span>
+      <h3 id="lb-title"></h3>
+      <dl class="lb-meta" id="lb-meta"></dl>
+      <button type="button" class="btn btn-brass" id="lb-request">Minta salinan</button>
+      <p class="lb-credit" id="lb-credit"></p>
+      <div class="lb-nav">
+        <button type="button" class="icon-btn" id="lb-prev" aria-label="Arsip sebelumnya"><svg class="icon" style="transform:rotate(180deg)"><use href="#i-arrow"/></svg></button>
+        <span class="mono" id="lb-count"></span>
+        <button type="button" class="icon-btn" id="lb-next" aria-label="Arsip berikutnya"><svg class="icon"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Formulir pengajuan (Fitur E): satu pertanyaan per langkah (pola "one thing per page" GOV.UK),
+       langkah ditampilkan sebagai tab map di tepi atas modal -->
+  <dialog class="modal" id="apply-modal" aria-labelledby="modal-title">
+    <ol class="form-tabs" aria-label="Langkah pengajuan">
+      <li><button type="button" data-goto="1" aria-current="step"><span>1</span>Layanan</button></li>
+      <li><button type="button" data-goto="2" disabled><span>2</span>Pemohon</button></li>
+      <li><button type="button" data-goto="3" disabled><span>3</span>Surat pengantar</button></li>
+    </ol>
+    <div class="modal-inner">
+      <button type="button" class="icon-btn modal-close" data-close-modal aria-label="Tutup formulir">
+        <svg class="icon"><use href="#i-x"/></svg>
+      </button>
+
+      <form id="apply-form" class="apply-form" novalidate>
+        <h2 id="modal-title" tabindex="-1">Layanan apa yang Anda ajukan?</h2>
+        <input type="hidden" id="f-layanan" name="layanan">
+        <input type="hidden" id="f-ket" name="keterangan">
+
+        <div class="step-pane" data-step="1">
+          <div class="svc-options" id="svc-options" role="radiogroup" aria-labelledby="modal-title" aria-describedby="e-layanan"></div>
+          <p class="field-error" id="e-layanan"></p>
+        </div>
+
+        <div class="step-pane" data-step="2" hidden>
+          <div class="field">
+            <label for="f-nama">Nama pemohon</label>
+            <input id="f-nama" name="nama" type="text" autocomplete="name" required aria-describedby="e-nama" placeholder="Nama lengkap sesuai KTP">
+            <p class="field-error" id="e-nama"></p>
+          </div>
+          <div class="field">
+            <label for="f-instansi">Instansi / asal</label>
+            <input id="f-instansi" name="instansi" type="text" autocomplete="organization" required aria-describedby="e-instansi" placeholder="Kampus, media, atau instansi">
+            <p class="field-error" id="e-instansi"></p>
+          </div>
+        </div>
+
+        <div class="step-pane" data-step="3" hidden>
+          <input type="file" id="f-file" name="surat" class="sr-only" accept=".pdf,.jpg,.jpeg,.png" aria-labelledby="modal-title" aria-describedby="file-hint e-file">
+          <label for="f-file" class="dropzone" id="dropzone">
+            <svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>
+            <span><strong>Pilih file</strong> atau seret ke sini</span>
+            <small id="file-hint">PDF, JPG, atau PNG, maks. 2 MB</small>
+          </label>
+          <div class="file-chip" id="file-chip" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+            <span class="file-name" id="file-name"></span>
+            <span class="file-size mono" id="file-size"></span>
+            <button type="button" class="icon-btn icon-btn-sm" id="file-remove" aria-label="Hapus file"><svg class="icon"><use href="#i-x"/></svg></button>
+          </div>
+          <p class="field-error" id="e-file"></p>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="step-back" hidden>Kembali</button>
+          <button type="submit" class="btn btn-primary" id="apply-submit">Lanjut</button>
+        </div>
+      </form>
+
+      <div class="apply-success" id="apply-success" hidden>
+        <img class="success-stamp" src="assets/img/seal.svg" alt="" width="96" height="96">
+        <h3 tabindex="-1" id="success-title">Permohonan terkirim</h3>
+        <p id="success-text">Berkas Anda sudah masuk antrean verifikasi.</p>
+        <div class="resi-slip">
+          <span>No. Resi</span>
+          <strong class="mono" id="success-resi">LADS-2026-0000</strong>
+          <button type="button" class="icon-btn icon-btn-sm" id="copy-resi" aria-label="Salin nomor resi"><svg class="icon"><use href="#i-copy"/></svg></button>
+        </div>
+        <p class="success-note" id="copy-note" aria-live="polite"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal>Tutup</button>
+          <button type="button" class="btn btn-primary" id="track-now">Lacak Sekarang</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="assets/js/data.js?v=16"></script>
+  <script src="assets/js/main.js?v=16"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <path id="ring" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/>
+  </defs>
+  <circle cx="60" cy="60" r="56" fill="none" stroke="#B08D57" stroke-width="2"/>
+  <circle cx="60" cy="60" r="51" fill="none" stroke="#B08D57" stroke-width=".8"/>
+  <circle cx="60" cy="60" r="33" fill="none" stroke="#B08D57" stroke-width=".8"/>
+  <text font-family="'JetBrains Mono', monospace" font-size="9.2" letter-spacing="2.6" fill="#8C6D3F">
+    <textPath href="#ring">ARSIP TERVERIFIKASI · LADS · SAPA DIGITAL ·</textPath>
+  </text>
+  <path d="M60 41l4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3L60 64.6l-9.3 4.9 1.8-10.3-7.5-7.3 10.4-1.5z" fill="#B08D57" opacity=".9"/>
+  <text x="60" y="84" text-anchor="middle" font-family="Georgia, serif" font-size="8" fill="#8C6D3F" letter-spacing="1">MMXXVI</text>
+</svg>
